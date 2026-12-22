@@ -15,28 +15,27 @@
 <meta property="og:site_name" content="Norielix">
 <meta property="og:image" content="https://www.norielix.com/apple-touch-icon.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="https://www.norielix.com/favicon.ico">
+<link rel="icon" id="favicon" href="https://mohadmahad.github.io/favicon.ico">
 <link rel="apple-touch-icon" href="https://www.norielix.com/apple-touch-icon.png">
-<link rel="manifest" href="https://www.norielix.com/site.webmanifest">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohammad Mahad","jobTitle":"Founder","url":"https://mohadmahad.github.io","worksFor":{"@type":"Organization","name":"Norielix","url":"https://www.norielix.com"},"sameAs":["https://www.instagram.com/mm_insta09"]}</script>
 <script>(function(){var r=document.documentElement,m='system',d=false;try{var s=localStorage.getItem('cms-theme');if(s==='light'||s==='dark'||s==='system')m=s}catch(e){}try{d=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}r.dataset.mode=m;r.dataset.theme=m==='system'?(d?'dark':'light'):m})();</script>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg:#f5f7fc;--surface:#fff;--surface2:#f1f4fa;--text:#0b1e42;--muted:#5b6b86;--line:#e1e7f1;--primary:#1e40af;--primary2:#3b82f6;--hero:#1e40af;--gap:clamp(.875rem,1.25vw,2rem);--pad:clamp(1.25rem,2.2vw,2.75rem);--radius:1rem;--body:color-mix(in srgb,var(--text) 78%,var(--muted));color-scheme:light;font-size:clamp(16px,calc(12px + .32vw),40px)}
 [data-theme=dark]{--bg:#070c1b;--surface:#0e1630;--surface2:#131d3d;--text:#e8ecf8;--muted:#93a1bf;--line:#212c52;--primary:#7aa5ff;--primary2:#8db3ff;--hero:#172554;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth}
-body{font-family:Figtree,system-ui,sans-serif;color:var(--text);line-height:1.65;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:break-word}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;color:var(--text);line-height:1.65;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:break-word}
 a{color:var(--primary)}
 :focus-visible{outline:2px solid var(--primary2);outline-offset:3px}
-h1,h2,.brand{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.15}
+h1,h2,.brand{font-family:Inter,system-ui,sans-serif;line-height:1.15}
 .bar,main,footer{width:100%;padding-inline:var(--gap)}
 .bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding-block:.75rem;background:var(--surface);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:.6rem;font-size:1.5rem;font-weight:700;text-decoration:none}
+.brand{display:flex;align-items:center;gap:.6rem;font-size:1.22rem;font-weight:700;letter-spacing:-.01em;text-decoration:none}
 .brand svg{width:2.25rem;height:2.25rem}
 .theme{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface2)}
 .theme button{all:unset;box-sizing:border-box;cursor:pointer;width:2rem;height:2rem;border-radius:999px;display:grid;place-items:center;color:var(--muted);transition:color .15s,background .15s}
@@ -49,7 +48,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding-block:var(--gap)}
 .profile{display:grid;grid-template-columns:minmax(16rem,21rem) minmax(0,1fr);gap:var(--gap);align-items:start}
 .identity{position:sticky;top:calc(4.25rem + var(--gap));display:flex;flex-direction:column;gap:1.75rem;padding:2rem 1.5rem;border-radius:var(--radius);background:var(--hero);color:#fff}
-.mark{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:1rem;background:#fff;color:#1e3a8a;font:700 1.5rem 'Bricolage Grotesque',sans-serif}
+.mark{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:1rem;background:#fff;color:#1e3a8a;font:700 1.5rem Inter,system-ui,sans-serif}
 .identity h1{font-size:2rem;letter-spacing:-.02em;text-wrap:balance}
 .identity p{opacity:.8;margin-top:.35rem}
 .links,.toc{display:flex;flex-direction:column}
@@ -69,7 +68,7 @@ main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding-block:var(
 .text>:last-child{margin-bottom:0}
 .intro{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem 3rem}
 .intro>*{margin:0}
-.intro>:first-child{grid-column:1/-1;color:var(--text);font-size:1.3rem;line-height:1.65}
+.intro>:first-child{grid-column:1/-1;color:var(--text);font-size:1.125rem;line-height:1.75}
 .row ul,.row ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.85rem 2.5rem}
 .text+ul,.text+ol{margin-top:1.25rem}
 .row li{position:relative;padding-left:1.25rem;line-height:1.5;color:var(--text)}
@@ -322,6 +321,16 @@ else if (media.addListener) media.addListener(onSystemChange);
 
 document.getElementById('today').textContent = new Date().toLocaleDateString(undefined, { dateStyle: 'full' });
 document.getElementById('year').textContent = new Date().getFullYear();
+const remoteIcon = new Image();
+remoteIcon.onload = () => {
+  const link = el('link');
+  link.id = 'favicon';
+  link.rel = 'icon';
+  link.href = remoteIcon.src;
+  document.getElementById('favicon').replaceWith(link);
+};
+remoteIcon.src = 'https://www.norielix.com/favicon.ico';
+
 loadPage();
 </script>
 </body>
