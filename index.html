@@ -45,16 +45,38 @@ h1,h2,.brand{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.
 .theme svg{width:1rem;height:1rem}
 [data-mode=light] .theme [data-theme-set=light],[data-mode=dark] .theme [data-theme-set=dark],[data-mode=system] .theme [data-theme-set=system]{background:var(--surface);color:var(--primary);box-shadow:0 1px 5px rgba(0,0,0,.2)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 420px at 88% -8%,color-mix(in srgb,var(--primary2) 20%,transparent),transparent),radial-gradient(700px 380px at -6% 0,color-mix(in srgb,var(--primary) 12%,transparent),transparent)}
+.progress{position:fixed;top:0;left:0;z-index:30;width:100%;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary2));transform-origin:left;transform:scaleX(0)}
+.identity{background:radial-gradient(circle at 100% 0,#ffffff2b,transparent 55%),linear-gradient(160deg,var(--hero),#172554)}
+.links a{border:1px solid #ffffff26;transition:background .2s,color .2s,transform .2s}
+.links a:hover{transform:translateY(-2px)}
+.toc a{border-left:2px solid #ffffff26;padding-left:.85rem;transition:opacity .2s,border-color .2s}
+.toc a.on{opacity:1;border-left-color:#fff;font-weight:600}
+.doc{overflow:clip}
+.map{display:block;width:100%;max-height:16rem;background:radial-gradient(#ffffff22 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(135deg,#1e40af,#0f1d4d);font:600 19px Figtree,sans-serif}
+.map path{fill:none;stroke:#93c5fd;stroke-width:2;stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
+.map rect{fill:#ffffff14;stroke:#ffffff55}
+.map text{fill:#fff;text-anchor:middle;dominant-baseline:central}
+.map .ring{fill:none;stroke:#93c5fd;transform-origin:400px 110px;animation:ring 3s ease-out infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.row h2{display:flex;align-items:center;gap:.75rem}
+.row h2 i,.row li i{display:grid;place-items:center;flex:none;width:2.25rem;height:2.25rem;border-radius:.6rem;font-size:.95rem;color:var(--primary);background:color-mix(in srgb,var(--primary) 13%,transparent)}
+.row ul,.row ol{gap:.75rem}
+.row li{display:flex;align-items:center;gap:.85rem;padding:.7rem .85rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface2);transition:border-color .2s,transform .2s}
+.row li::before{display:none}
+.row li:hover{border-color:var(--primary2);transform:translateY(-2px)}
+.js-reveal{opacity:0;transform:translateY(1rem);transition:opacity .6s ease,transform .6s ease}
+.js-reveal.seen{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding-block:var(--gap)}
-.profile{display:grid;grid-template-columns:minmax(16rem,21rem) minmax(0,1fr);gap:var(--gap);align-items:start}
+.profile{display:grid;grid-template-columns:minmax(15rem,19rem) minmax(0,1fr);gap:var(--gap);align-items:start}
 .identity{position:sticky;top:calc(4.25rem + var(--gap));display:flex;flex-direction:column;gap:1.75rem;padding:2rem 1.5rem;border-radius:var(--radius);background:var(--hero);color:#fff}
 .mark{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:1rem;background:#fff;color:#1e3a8a;font:700 1.5rem 'Bricolage Grotesque',sans-serif}
 .identity h1{font-size:2rem;letter-spacing:-.02em;text-wrap:balance}
 .identity p{opacity:.8;margin-top:.35rem}
 .links,.toc{display:flex;flex-direction:column}
 .links{gap:.6rem}
-.links a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:0 1rem;border-radius:.6rem;background:#ffffff1a;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+.links a{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding:0 1rem;border-radius:.6rem;background:#ffffff1a;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
 .links a:hover{background:#fff;color:#1e3a8a}
 .toc{border-top:1px solid #ffffff33;padding-top:1rem}
 .toc a{padding:.45rem 0;color:#fff;opacity:.8;text-decoration:none;font-size:.95rem}
@@ -69,7 +91,7 @@ main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding-block:var(
 .text>:last-child{margin-bottom:0}
 .intro{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem 3rem}
 .intro>*{margin:0}
-.intro>:first-child{grid-column:1/-1;color:var(--text);font-size:1.3rem;line-height:1.65}
+.intro>:first-child{grid-column:1/-1;color:var(--text);font-size:1.125rem;line-height:1.75}
 .row ul,.row ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.85rem 2.5rem}
 .text+ul,.text+ol{margin-top:1.25rem}
 .row li{position:relative;padding-left:1.25rem;line-height:1.5;color:var(--text)}
@@ -78,7 +100,7 @@ main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding-block:var(
 .doc>.slot:empty{display:none}
 .doc img,.doc video,.doc iframe{max-width:100%;border-radius:.75rem}
 .cover{display:block;width:100%;max-height:26rem;object-fit:cover}
-@container (max-width:44rem){.row{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:60rem){.row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
 .profile{grid-template-columns:minmax(0,1fr)}
 .identity{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:1.5rem}
@@ -111,6 +133,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;paddi
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="bar">
   <a class="brand" href="https://www.norielix.com/">
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1e40af"/><path d="M12 30V10L22 22V10H28V30L18 18V30H12Z" fill="#fff"/></svg>
@@ -191,6 +214,58 @@ function applySeo(page) {
   setTag('meta[name="twitter:image"]', 'content', social.image || page.featured_image);
 }
 
+const ICONS = [
+  [/overview/i, 'fas fa-user'], [/expertise/i, 'fas fa-layer-group'], [/philosophy/i, 'fas fa-compass'],
+  [/focus$/i, 'fas fa-bullseye'], [/mission/i, 'fas fa-flag'], [/microsoft/i, 'fab fa-microsoft'],
+  [/identity|authentication/i, 'fas fa-fingerprint'], [/email/i, 'fas fa-envelope'], [/security/i, 'fas fa-shield-halved'],
+  [/monitoring/i, 'fas fa-chart-line'], [/network/i, 'fas fa-network-wired'], [/open-source/i, 'fas fa-code-branch'],
+  [/cloud/i, 'fas fa-cloud'], [/server/i, 'fas fa-server'], [/web/i, 'fas fa-globe']
+];
+
+function icon(label) {
+  const node = el('i', (ICONS.find(([pattern]) => pattern.test(label)) || [0, 'fas fa-cube'])[1]);
+  node.setAttribute('aria-hidden', 'true');
+  return node;
+}
+
+function ecosystemMap() {
+  const nodes = [['Cloud', 120, 55], ['Identity', 120, 165], ['Network', 680, 55], ['Security', 680, 165]];
+  const holder = el('div');
+  holder.innerHTML = '<svg class="map" viewBox="0 0 800 220" role="img" aria-label="Norielix connects cloud, identity, network and security">'
+    + nodes.map(([, x, y]) => `<path d="M${x} ${y}C${(x + 400) / 2} ${y} ${(x + 400) / 2} 110 400 110"/>`).join('')
+    + '<circle class="ring" cx="400" cy="110" r="46"/><circle cx="400" cy="110" r="46" fill="#fff"/><path d="M386 128V92L406 116V92H414V128L394 104V128Z" style="fill:#1e40af;stroke:none;animation:none"/>'
+    + nodes.map(([name, x, y]) => `<g><rect x="${x - 70}" y="${y - 22}" width="140" height="44" rx="12" style="fill:#1b2f75"/><text x="${x}" y="${y}">${name}</text></g>`).join('')
+    + '</svg>';
+  return holder.firstChild;
+}
+
+let observers = [];
+function animate(sheet, toc) {
+  observers.forEach(observer => observer.disconnect());
+  const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('seen');
+    reveal.unobserve(entry.target);
+  }));
+  const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    toc.querySelectorAll('a').forEach(link => link.classList.toggle('on', link.hash === '#' + entry.target.id));
+  }), { rootMargin: '-25% 0px -70% 0px' });
+  sheet.querySelectorAll('.row').forEach(row => {
+    spy.observe(row);
+    [...row.children].forEach(child => {
+      child.classList.add('js-reveal');
+      reveal.observe(child);
+    });
+  });
+  observers = [reveal, spy];
+}
+
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.querySelector('.progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}, { passive: true });
+
 function render(page) {
   const doc = new DOMParser().parseFromString(page.content, 'text/html');
   doc.querySelectorAll('[style]').forEach(node => node.removeAttribute('style'));
@@ -230,7 +305,10 @@ function render(page) {
     text.append(...section.nodes.filter(node => !lists.includes(node)));
     if (text.childNodes.length) body.append(text);
     body.append(...lists);
-    row.append(el('h2', '', section.title), body);
+    const heading = el('h2');
+    heading.append(icon(section.title), section.title);
+    lists.forEach(list => list.querySelectorAll('li').forEach(item => item.prepend(icon(item.textContent))));
+    row.append(heading, body);
     sheet.append(row);
     const anchor = el('a', '', section.title);
     anchor.href = '#' + row.id;
@@ -248,6 +326,8 @@ function render(page) {
     sheet.prepend(image);
   }
 
+  sheet.prepend(ecosystemMap());
+
   const name = page.title.replace(/^About\s+/i, '');
   const identity = el('aside', 'identity');
   const intro = el('div');
@@ -258,6 +338,7 @@ function render(page) {
 
   content.className = 'profile';
   content.replaceChildren(identity, sheet);
+  animate(sheet, toc);
   applySeo(page);
 }
 
